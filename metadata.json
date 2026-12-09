@@ -1,0 +1,8 @@
+{
+  "name": "Remix BriefReady – Project Brief Reviewer",
+  "description": "Turn unclear client project requests into structured, editable project briefs by separating confirmed requirements from unclear statements and missing details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

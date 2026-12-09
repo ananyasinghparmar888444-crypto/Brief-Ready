@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", Georgia, serif;
+  --font-sans: "PT Sans", Georgia, serif;
+}
+
+:root {
+  --paper: #f3ead4;
+  --paper-deep: #ebe0c4;
+  --dusty-light: #8196ac;
+  --dusty-dark: #5d758f;
+  --heading: #4a6583;
+  --navy: #2f4560;
+  --navy-hover: #24374e;
+  --ink: #2c3a4d;
+  --ink-muted: #55657a;
+  --ochre: #ecd896;
+  --oxblood: #9a4650;
+  --cream: #f3ead4;
+
+  /* Watercolour washes */
+  --wash-blue: rgba(129, 150, 172, 0.13);
+  --wash-ochre: rgba(236, 216, 150, 0.28);
+  --wash-oxblood: rgba(154, 70, 80, 0.08);
+
+  /* Highlighter strokes */
+  --hl-confirmed-bg: rgba(129, 150, 172, 0.34);
+  --hl-confirmed-active-bg: #5d758f;
+  --hl-confirmed-active-fg: #f3ead4;
+  --hl-unclear-bg: rgba(236, 216, 150, 0.78);
+  --hl-unclear-active-bg: #2f4560;
+  --hl-unclear-active-fg: #ecd896;
+
+  /* Lines & ghost letters */
+  --rule-line: rgba(74, 101, 131, 0.26);
+  --rule-line-focus: rgba(47, 69, 96, 0.55);
+  --divider-stroke: rgba(74, 101, 131, 0.34);
+  --ghost-letter: rgba(74, 101, 131, 0.11);
+  --focus-ring: #2f4560;
+
+  /* Primary pill button */
+  --pill-bg: #2f4560;
+  --pill-bg-hover: #24374e;
+  --pill-fg: #f3ead4;
+
+  /* Subtle repeating SVG grain (light paper) */
+  --paper-grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%232c3a4d' fill-opacity='0.032'%3E%3Ccircle cx='12' cy='18' r='0.9'/%3E%3Ccircle cx='42' cy='9' r='0.7'/%3E%3Ccircle cx='78' cy='24' r='0.8'/%3E%3Ccircle cx='28' cy='46' r='0.6'/%3E%3Ccircle cx='63' cy='52' r='0.9'/%3E%3Ccircle cx='88' cy='68' r='0.7'/%3E%3Ccircle cx='16' cy='76' r='0.8'/%3E%3Ccircle cx='51' cy='84' r='0.6'/%3E%3Ccircle cx='34' cy='28' r='0.5'/%3E%3Ccircle cx='72' cy='82' r='0.6'/%3E%3C/g%3E%3Cg stroke='%235d758f' stroke-opacity='0.038' stroke-width='0.6' fill='none'%3E%3Cpath d='M6 40q5-2 10 1'/%3E%3Cpath d='M56 16q4 2 8-1'/%3E%3Cpath d='M70 60q-5 2-9 0'/%3E%3Cpath d='M22 88q5-1 9 1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark {
+  --paper: #17202b;
+  --paper-deep: #121a24;
+  --dusty-light: #6b849e;
+  --dusty-dark: #3e556e;
+  --heading: #a6bed6;
+  --navy: #d9cdb4;
+  --navy-hover: #f3ead4;
+  --ink: #e8e0cc;
+  --ink-muted: #9eb0c4;
+  --ochre: #e4ce87;
+  --oxblood: #e38e98;
+  --cream: #f3ead4;
+
+  /* Watercolour washes */
+  --wash-blue: rgba(129, 150, 172, 0.12);
+  --wash-ochre: rgba(236, 216, 150, 0.11);
+  --wash-oxblood: rgba(227, 142, 152, 0.1);
+
+  /* Highlighter strokes */
+  --hl-confirmed-bg: rgba(129, 150, 172, 0.32);
+  --hl-confirmed-active-bg: #8196ac;
+  --hl-confirmed-active-fg: #141c26;
+  --hl-unclear-bg: rgba(236, 216, 150, 0.28);
+  --hl-unclear-active-bg: #ecd896;
+  --hl-unclear-active-fg: #1b2430;
+
+  /* Lines & ghost letters */
+  --rule-line: rgba(166, 190, 214, 0.2);
+  --rule-line-focus: rgba(236, 216, 150, 0.55);
+  --divider-stroke: rgba(166, 190, 214, 0.26);
+  --ghost-letter: rgba(166, 190, 214, 0.08);
+  --focus-ring: #ecd896;
+
+  /* Primary pill button */
+  --pill-bg: #8196ac;
+  --pill-bg-hover: #96abc0;
+  --pill-fg: #131b24;
+
+  /* Subtle repeating SVG grain (dark slate paper) */
+  --paper-grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23f3ead4' fill-opacity='0.032'%3E%3Ccircle cx='12' cy='18' r='0.9'/%3E%3Ccircle cx='42' cy='9' r='0.7'/%3E%3Ccircle cx='78' cy='24' r='0.8'/%3E%3Ccircle cx='28' cy='46' r='0.6'/%3E%3Ccircle cx='63' cy='52' r='0.9'/%3E%3Ccircle cx='88' cy='68' r='0.7'/%3E%3Ccircle cx='16' cy='76' r='0.8'/%3E%3Ccircle cx='51' cy='84' r='0.6'/%3E%3C/g%3E%3Cg stroke='%23a6bed6' stroke-opacity='0.04' stroke-width='0.6' fill='none'%3E%3Cpath d='M6 40q5-2 10 1'/%3E%3Cpath d='M56 16q4 2 8-1'/%3E%3Cpath d='M70 60q-5 2-9 0'/%3E%3Cpath d='M22 88q5-1 9 1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--ink);
+    background-color: var(--paper);
+  }
+
+  body {
+    color: var(--ink);
+    background-color: var(--paper);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--ochre);
+    color: #2c3a4d;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+/* Continuous aged paper sheet */
+.atlas-paper {
+  background-color: var(--paper);
+  background-image: var(--paper-grain-url);
+  background-repeat: repeat;
+  background-size: 96px 96px;
+}
+
+/* Full-width watercolour hero wash */
+.hero-watercolour {
+  background-color: #5d758f;
+  background-image:
+    var(--paper-grain-url),
+    radial-gradient(ellipse 75% 85% at 14% 22%, rgba(143, 165, 187, 0.78) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 72% at 86% 18%, rgba(74, 101, 131, 0.72) 0%, transparent 66%),
+    radial-gradient(ellipse 62% 70% at 62% 84%, rgba(47, 69, 96, 0.64) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 60% at 24% 78%, rgba(93, 117, 143, 0.58) 0%, transparent 70%),
+    linear-gradient(155deg, #8196ac 0%, #667f99 42%, #556e88 72%, #47607b 100%);
+  background-size: 96px 96px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.dark .hero-watercolour {
+  background-color: #233346;
+  background-image:
+    var(--paper-grain-url),
+    radial-gradient(ellipse 75% 85% at 16% 24%, rgba(93, 117, 143, 0.52) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 74% at 84% 20%, rgba(47, 69, 96, 0.72) 0%, transparent 66%),
+    radial-gradient(ellipse 64% 72% at 58% 85%, rgba(23, 32, 43, 0.76) 0%, transparent 72%),
+    linear-gradient(155deg, #3c536d 0%, #2d425a 48%, #223346 80%, #1c2a3a 100%);
+  background-size: 96px 96px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Full-screen watercolour wash for Welcome Tour */
+.welcome-watercolour {
+  background-color: #49617b;
+  background-image:
+    var(--paper-grain-url),
+    radial-gradient(ellipse 80% 70% at 20% 18%, rgba(129, 150, 172, 0.62) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 75% at 82% 76%, rgba(47, 69, 96, 0.82) 0%, transparent 68%),
+    radial-gradient(ellipse 55% 55% at 50% 48%, rgba(93, 117, 143, 0.45) 0%, transparent 72%),
+    linear-gradient(160deg, #657f99 0%, #4d6680 48%, #364c66 100%);
+  background-size: 96px 96px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.dark .welcome-watercolour {
+  background-color: #1f2e3f;
+  background-image:
+    var(--paper-grain-url),
+    radial-gradient(ellipse 80% 70% at 22% 18%, rgba(93, 117, 143, 0.44) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 75% at 80% 78%, rgba(20, 29, 40, 0.88) 0%, transparent 70%),
+    linear-gradient(160deg, #354b63 0%, #24364a 52%, #182433 100%);
+  background-size: 96px 96px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Soft watercolour pigment washes for paper emphasis (no boxes) */
+.wash-blue {
+  background: radial-gradient(ellipse 92% 86% at 50% 50%, var(--wash-blue) 0%, transparent 78%);
+}
+
+.wash-ochre {
+  background: radial-gradient(ellipse 92% 86% at 50% 50%, var(--wash-ochre) 0%, transparent 78%);
+}
+
+.wash-oxblood {
+  background: radial-gradient(ellipse 92% 86% at 50% 50%, var(--wash-oxblood) 0%, transparent 78%);
+}
+
+/* Ruled-paper textarea — horizontal lines only, zero border box */
+.ruled-paper-textarea {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  line-height: 2.25rem;
+  padding: 0.1rem 0 0.25rem 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.25rem - 1px),
+    var(--rule-line) calc(2.25rem - 1px),
+    var(--rule-line) 2.25rem
+  );
+  background-attachment: local;
+  resize: vertical;
+}
+
+.ruled-paper-textarea:focus {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.25rem - 1px),
+    var(--rule-line-focus) calc(2.25rem - 1px),
+    var(--rule-line-focus) 2.25rem
+  );
+}
+
+/* Single ruled bottom-line input — no box border */
+.ruled-line-input {
+  border: none;
+  border-bottom: 1px solid var(--rule-line);
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0.5rem 0.125rem;
+  transition: border-color 180ms ease;
+}
+
+.ruled-line-input:focus {
+  outline: none;
+  border-bottom-color: var(--focus-ring);
+}
+
+/* Highlighter strokes — organic marker wash, NO wavy underlines */
+.hl-confirmed {
+  background-image: linear-gradient(
+    104deg,
+    transparent 0%,
+    var(--hl-confirmed-bg) 3%,
+    var(--hl-confirmed-bg) 97%,
+    transparent 100%
+  );
+  background-position: 0 58%;
+  background-size: 100% 82%;
+  background-repeat: no-repeat;
+  color: inherit;
+  padding: 0.05em 0.28em;
+  margin: 0 -0.06em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hl-confirmed-active {
+  background-image: none;
+  background-color: var(--hl-confirmed-active-bg);
+  color: var(--hl-confirmed-active-fg);
+  padding: 0.05em 0.28em;
+  margin: 0 -0.06em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-unclear {
+  background-image: linear-gradient(
+    103deg,
+    transparent 0%,
+    var(--hl-unclear-bg) 3%,
+    var(--hl-unclear-bg) 96%,
+    transparent 100%
+  );
+  background-position: 0 60%;
+  background-size: 100% 82%;
+  background-repeat: no-repeat;
+  color: inherit;
+  padding: 0.05em 0.28em;
+  margin: 0 -0.06em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.hl-unclear-active {
+  background-image: none;
+  background-color: var(--hl-unclear-active-bg);
+  color: var(--hl-unclear-active-fg);
+  padding: 0.05em 0.28em;
+  margin: 0 -0.06em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Soft rounded pill button (only filled pill buttons + plain text links allowed) */
+.atlas-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--pill-bg);
+  color: var(--pill-fg);
+  padding: 0.7rem 1.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.atlas-pill:hover:not(:disabled) {
+  background-color: var(--pill-bg-hover);
+  transform: translateY(-1px);
+}
+
+.atlas-pill:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.atlas-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Plain thin underlined text link — never wavy */
+.atlas-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+  cursor: pointer;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.atlas-link:hover:not(:disabled) {
+  opacity: 0.72;
+}
+
+.atlas-link:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Slow gentle neuron sway */
+@keyframes neuron-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.8deg) translate3d(0, -6px, 0);
+  }
+}
+
+.animate-neuron-sway {
+  transform-origin: 48% 58%;
+  animation: neuron-sway 9.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-neuron-sway {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
